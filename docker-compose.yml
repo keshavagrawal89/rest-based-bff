@@ -1,0 +1,130 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: bff-postgres
+    environment:
+      POSTGRES_DB: bff_db
+      POSTGRES_USER: bff_user
+      POSTGRES_PASSWORD: bff_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bff_user -d bff_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: bff-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  # Employee Service
+  employee-service:
+    build:
+      context: ./employee-service
+      dockerfile: Dockerfile
+    container_name: bff-employee-service
+    ports:
+      - "8101:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://bff_user:bff_password@postgres:5432/bff_db
+      SERVICE_NAME: employee-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./employee-service:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+
+  # Benefits Service
+  benefits-service:
+    build:
+      context: ./benefits-service
+      dockerfile: Dockerfile
+    container_name: bff-benefits-service
+    ports:
+      - "8102:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://bff_user:bff_password@postgres:5432/bff_db
+      SERVICE_NAME: benefits-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./benefits-service:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+
+  # BFF Service (Main API)
+  bff-service:
+    build:
+      context: ./bff-service
+      dockerfile: Dockerfile
+    container_name: bff-main-service
+    ports:
+      - "8100:8000"
+    environment:
+      EMPLOYEE_SERVICE_URL: http://employee-service:8000
+      BENEFITS_SERVICE_URL: http://benefits-service:8000
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+      employee-service:
+        condition: service_started
+      benefits-service:
+        condition: service_started
+    volumes:
+      - ./bff-service:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+
+  # Admin Portal (Vue.js)
+  admin-portal:
+    build:
+      context: ./frontend/admin-portal
+      dockerfile: Dockerfile
+    container_name: bff-admin-portal
+    ports:
+      - "3003:3000"
+    environment:
+      VUE_APP_BFF_URL: http://localhost:8100
+    volumes:
+      - ./frontend/admin-portal:/app
+      - /app/node_modules
+    depends_on:
+      - bff-service
+
+  # Employee Portal (Vue.js)
+  employee-portal:
+    build:
+      context: ./frontend/employee-portal
+      dockerfile: Dockerfile
+    container_name: bff-employee-portal
+    ports:
+      - "3004:3000"
+    environment:
+      VUE_APP_BFF_URL: http://localhost:8100
+    volumes:
+      - ./frontend/employee-portal:/app
+      - /app/node_modules
+    depends_on:
+      - bff-service
+
+volumes:
+  postgres_data:
+  redis_data:

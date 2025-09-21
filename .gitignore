@@ -1,0 +1,324 @@
+# BFF Playground .gitignore
+# Comprehensive ignore rules for Python, Node.js, Docker, and development files
+
+# ==============================================================================
+# Python
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# PyCharm
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# ==============================================================================
+# Node.js
+# ==============================================================================
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env
+.env.test
+.env.production
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+public
+
+# Vue.js build output
+dist/
+
+# Serverless directories
+.serverless/
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# TernJS port file
+.tern-port
+
+# ==============================================================================
+# Docker
+# ==============================================================================
+# Docker volumes and data
+.docker-volumes/
+docker-data/
+postgres-data/
+redis-data/
+
+# Docker environment files
+.env.docker
+docker-compose.override.yml
+
+# ==============================================================================
+# Database
+# ==============================================================================
+# PostgreSQL
+*.sql.backup
+*.dump
+*.csv
+*.sqlite
+*.sqlite3
+*.db
+
+# ==============================================================================
+# IDE and Editor files
+# ==============================================================================
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ==============================================================================
+# Operating System
+# ==============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.tmp
+*.temp
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ==============================================================================
+# Project Specific
+# ==============================================================================
+# Load testing results and scripts
+load_test_results.json
+performance_*.json
+benchmark_*.json
+load_test.py
+run_load_test.sh
+test_integration.py
+
+# Documentation and demo content (not core to the BFF implementation)
+docs/blog.md
+docs/demo/
+docs/examples/
+
+# Logs
+*.log
+logs/
+app.log
+access.log
+error.log
+uvicorn.log
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# Generated documentation
+docs/_build/
+site/
+
+# Cache directories
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# SSL certificates (if any)
+*.pem
+*.key
+*.crt
+*.cert
+
+# Configuration files with secrets
+config/local.py
+config/production.py
+.env.local
+.env.production
+secrets.json
+
+# Test artifacts
+test-results/
+test-reports/
+screenshots/
+
+# Coverage reports
+htmlcov/
+.coverage
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# ==============================================================================
+# Build and Distribution
+# ==============================================================================
+build/
+dist/
+out/
+target/
+
+# ==============================================================================
+# Runtime and Process files
+# ==============================================================================
+*.pid
+*.sock
